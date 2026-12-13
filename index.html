@@ -72,7 +72,6 @@ main{padding:26px 0 40px;display:grid;gap:28px}
 
 <script src="config.js?v=4"></script>
 <script>
-try { ["me","hlc"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("g-")).forEach(k => localStorage.removeItem(k)); } catch(_) {}
 {
 // ===== EDIT THESE =====
 const WA_NUMBER = window.CFG.WA;
@@ -141,6 +140,7 @@ const GUIDES = [
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+try { ["me","hlc"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("g-")).forEach(k => localStorage.removeItem(k)); } catch(_) {}
 const store = { get(){ return null; }, set(){} };
 
 function home(){
@@ -159,14 +159,14 @@ function guide(g){
   <ol class="steps">${g.steps.map((s,i) => `<li class="${done[i]?"done":""}"><label><input type="checkbox" data-i="${i}" ${done[i]?"checked":""}><span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></span></label></li>`).join("")}</ol>
   <div class="flags"><h2>Red flags: stop and ask</h2><ul>${g.flags.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
   ${g.calc ? `<div class="calc"><p>See your eligibility and EMI at each bank</p><a href="${CALC_URL}">Open the calculator</a></div>` : ""}
-  <form class="ask" id="ask" novalidate>
+  <form class="ask" id="ask" novalidate autocomplete="off">
    <h2>${esc(g.cta || "Ask me about your case")}</h2>
    <p>Every property and every loan file is different. Send me your question and I'll reply personally.</p>
-   <input id="nm" autocomplete="name" placeholder="Your name, e.g. Rahul Sharma" aria-label="Your name">
-   <input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number, e.g. 98XXXXXXXX" aria-label="WhatsApp number">
-   <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email ID, e.g. you@example.com" aria-label="Email ID">
-   <input id="ct" autocomplete="address-level2" placeholder="City, e.g. Mohali" aria-label="City">
-   <textarea id="q" placeholder="${esc(g.ask)}" aria-label="Your question"></textarea>
+   <input id="nm" autocomplete="off" placeholder="Your name, e.g. Rahul Sharma" aria-label="Your name">
+   <input id="ph" type="tel" inputmode="tel" autocomplete="off" placeholder="WhatsApp number, e.g. 98XXXXXXXX" aria-label="WhatsApp number">
+   <input id="em" type="email" inputmode="email" autocomplete="off" placeholder="Email ID, e.g. you@example.com" aria-label="Email ID">
+   <input id="ct" autocomplete="off" placeholder="City, e.g. Mohali" aria-label="City">
+   <textarea autocomplete="off" id="q" placeholder="${esc(g.ask)}" aria-label="Your question"></textarea>
    <div class="err" id="err" role="alert"></div>
    <button class="btn" id="send" type="submit">Send to Mohit</button>
    <p class="note" style="color:#a7a7ae">Your details reach me instantly, and WhatsApp opens so you can send them there too.</p>

@@ -58,27 +58,27 @@ main{padding:26px 0 40px;display:grid;gap:24px}
 </ul>
 </section>
 
-<form class="ask" id="ask" novalidate>
+<form class="ask" id="ask" novalidate autocomplete="off">
 <h2>Your project</h2>
 <p>The more you fill in, the more exact my check. Even the project name alone is enough to start.</p>
 <div class="sec">Property</div>
-<input id="pr" placeholder="Project name, e.g. Green Valley Heights" aria-label="Project name">
-<input id="bd" placeholder="Builder name, e.g. ABC Developers" aria-label="Builder name">
-<input id="ar" placeholder="Sector and city, e.g. Sector 115, Mohali" aria-label="Sector or area, and city">
-<input id="tw" placeholder="Tower or flat, e.g. Tower B, Flat 702" aria-label="Tower or flat number">
-<input id="rr" placeholder="RERA number, as printed on the brochure" aria-label="RERA number">
+<input autocomplete="off" id="pr" placeholder="Project name, e.g. Green Valley Heights" aria-label="Project name">
+<input autocomplete="off" id="bd" placeholder="Builder name, e.g. ABC Developers" aria-label="Builder name">
+<input autocomplete="off" id="ar" placeholder="Sector and city, e.g. Sector 115, Mohali" aria-label="Sector or area, and city">
+<input autocomplete="off" id="tw" placeholder="Tower or flat, e.g. Tower B, Flat 702" aria-label="Tower or flat number">
+<input autocomplete="off" id="rr" placeholder="RERA number, as printed on the brochure" aria-label="RERA number">
 <select id="st" aria-label="Your situation">
-<option value="">Your situation</option>
+<option value="">Your situation, e.g. Thinking of booking</option>
 <option>Thinking of booking</option>
 <option>Already booked, under construction</option>
 <option>Buying resale</option>
 <option>Possession delayed</option>
 </select>
-<textarea id="q" placeholder="Your concern, e.g. Possession is delayed by 2 years" aria-label="Your concern"></textarea>
+<textarea autocomplete="off" id="q" placeholder="Your concern, e.g. Possession is delayed by 2 years" aria-label="Your concern"></textarea>
 <div class="sec">Where to send the result</div>
-<input id="nm" autocomplete="name" placeholder="Your name, e.g. Rahul Sharma" aria-label="Your name">
-<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number, e.g. 98XXXXXXXX" aria-label="WhatsApp number">
-<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email ID, e.g. you@example.com" aria-label="Email ID">
+<input id="nm" autocomplete="off" placeholder="Your name, e.g. Rahul Sharma" aria-label="Your name">
+<input id="ph" type="tel" inputmode="tel" autocomplete="off" placeholder="WhatsApp number, e.g. 98XXXXXXXX" aria-label="WhatsApp number">
+<input id="em" type="email" inputmode="email" autocomplete="off" placeholder="Email ID, e.g. you@example.com" aria-label="Email ID">
 <div class="err" id="err" role="alert"></div>
 <button class="btn" id="send" type="submit">Check my project</button>
 </form>
@@ -87,8 +87,8 @@ main{padding:26px 0 40px;display:grid;gap:24px}
 
 <script src="config.js?v=4"></script>
 <script>
-try { ["me","hlc"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("g-")).forEach(k => localStorage.removeItem(k)); } catch(_) {}
 const $ = id => document.getElementById(id);
+try { ["me","hlc"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("g-")).forEach(k => localStorage.removeItem(k)); } catch(_) {}
 ["pr","nm","ph","em"].forEach(i => $(i).addEventListener("input", () => { $("err").textContent = ""; }));
 $("ask").addEventListener("submit", e => {
   e.preventDefault();

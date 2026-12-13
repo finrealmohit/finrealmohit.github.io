@@ -51,26 +51,26 @@ input,select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(-
 </style>
 <div class="wrap"><main>
 <form id="f" novalidate>
-<label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
-<label>WhatsApp number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 98XXXXXXXX"></label>
-<label>Email ID<input id="email" type="email" inputmode="email" autocomplete="email" placeholder="e.g. you@example.com"></label>
-<label>City<input id="city" autocomplete="address-level2" placeholder="e.g. Mohali"></label>
+<label>Your name<input id="name" autocomplete="off" placeholder="e.g. Rahul Sharma"></label>
+<label>WhatsApp number<input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="e.g. 98XXXXXXXX"></label>
+<label>Email ID<input id="email" type="email" inputmode="email" autocomplete="off" placeholder="e.g. you@example.com"></label>
+<label>City<input id="city" autocomplete="off" placeholder="e.g. Mohali"></label>
 <div><div style="font-weight:500;font-size:15px;margin-bottom:5px">Occupation</div>
-<div class="seg" role="group" aria-label="Occupation"><button type="button" id="sal" aria-pressed="true">Salaried</button><button type="button" id="se" aria-pressed="false">Self-employed</button></div></div>
+<div class="seg" role="group" aria-label="Occupation"><button type="button" id="sal" aria-pressed="false">Salaried</button><button type="button" id="se" aria-pressed="false">Self-employed</button></div></div>
 <div class="two">
-<label>Net monthly income (₹)<input id="inc" inputmode="numeric" placeholder="e.g. 80,000"><span class="hint">Take-home salary, or average monthly income as per ITR</span></label>
-<label>Existing EMIs (₹/month)<input id="emi0" inputmode="numeric" placeholder="e.g. 0"><span class="hint">Car, personal loan, credit card EMIs</span></label>
+<label>Net monthly income (₹)<input autocomplete="off" id="inc" inputmode="numeric" placeholder="e.g. 80,000"><span class="hint">Take-home salary, or average monthly income as per ITR</span></label>
+<label>Existing EMIs (₹/month)<input autocomplete="off" id="emi0" inputmode="numeric" placeholder="e.g. 0"><span class="hint">Car, personal loan, credit card EMIs</span></label>
 </div>
 <div class="two">
-<label>Property value (₹)<input id="pv" inputmode="numeric" placeholder="e.g. 75,00,000"></label>
-<label>Loan you want (₹)<input id="want" inputmode="numeric" placeholder="e.g. 60,00,000"></label>
+<label>Property value (₹)<input autocomplete="off" id="pv" inputmode="numeric" placeholder="e.g. 75,00,000"></label>
+<label>Loan you want (₹)<input autocomplete="off" id="want" inputmode="numeric" placeholder="e.g. 60,00,000"></label>
 </div>
 <div class="two">
-<label>Your age<input id="age" inputmode="numeric" placeholder="e.g. 32"></label>
+<label>Your age<input autocomplete="off" id="age" inputmode="numeric" placeholder="e.g. 32"></label>
 <label>Tenure<select id="ten"></select></label>
 </div>
-<label>CIBIL score (if you know it)<select id="cb"><option>Don't know</option><option>750 or above</option><option>700 to 749</option><option>650 to 699</option><option>Below 650</option></select></label>
-<label>Property status<select id="ps"><option>Ready to move</option><option>Under construction</option><option>Plot + construction</option><option>Not finalised yet</option></select></label>
+<label>CIBIL score (if you know it)<select id="cb"><option value="">Choose, e.g. 750 or above</option><option>Don't know</option><option>750 or above</option><option>700 to 749</option><option>650 to 699</option><option>Below 650</option></select></label>
+<label>Property status<select id="ps"><option value="">Choose, e.g. Ready to move</option><option>Ready to move</option><option>Under construction</option><option>Plot + construction</option><option>Not finalised yet</option></select></label>
 <div class="err" id="ferr" role="alert"></div>
 </form>
 
@@ -118,7 +118,6 @@ h2{font-size:24px;font-weight:800;margin-bottom:4px}
 
 <script src="config.js?v=4"></script>
 <script>
-try { ["me","hlc"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("g-")).forEach(k => localStorage.removeItem(k)); } catch(_) {}
 {
 // ===== EDIT THESE =====
 const WA_NUMBER = window.CFG.WA;
@@ -135,7 +134,7 @@ const BANKS = [
 
 const $ = id => document.getElementById(id);
 const ids = ["name","phone","email","city","cb","inc","emi0","pv","want","age","ten","ps"];
-let occ = "Salaried";
+let occ = "";
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const lakh = n => n >= 1e7 ? "₹" + (n/1e7).toFixed(2).replace(/\.?0+$/,"") + " crore" : "₹" + (n/1e5).toFixed(1).replace(/\.0$/,"") + " lakh";
 const num = id => { const v = parseFloat(($(id).value||"").replace(/[^\d.]/g,"")); return isFinite(v) ? v : 0; };
@@ -143,17 +142,17 @@ const emiOf = (p, rate, yrs) => { const r = rate/1200, n = yrs*12; return p*r*(1
 const pvOf = (e, rate, yrs) => { const r = rate/1200, n = yrs*12; return e*((1+r)**n-1)/(r*(1+r)**n); };
 
 for (let y = 30; y >= 5; y -= 5) $("ten").insertAdjacentHTML("beforeend", `<option value="${y}">${y} years</option>`);
-$("ten").insertAdjacentHTML("afterbegin", `<option value="auto">Longest allowed</option>`);
+$("ten").insertAdjacentHTML("afterbegin", `<option value="auto">Choose, e.g. 20 years</option>`);
 $("ten").value = "auto";
 
 function maxTenure(){
-  const age = num("age"), cap = occ === "Salaried" ? 60 : 65;
+  const age = num("age"), cap = occ === "Self-employed" ? 65 : 60;
   let t = age >= 18 ? Math.min(30, cap - age) : 30;
   const pick = $("ten").value;
   if (pick !== "auto") t = Math.min(+pick, t > 0 ? t : +pick);
   return Math.max(t, 0);
 }
-function foir(){ return occ === "Salaried" ? 0.7 : 0.8; } // FOIR as set by Mohit: salaried 70%, self-employed 80%
+function foir(){ return occ === "Self-employed" ? 0.8 : 0.7; } // FOIR as set by Mohit: salaried 70%, self-employed 80%
 function ltvCap(pv){ if (!pv) return Infinity; return pv * (pv <= 3e6 ? 0.9 : pv <= 7.5e6 ? 0.8 : 0.75); }
 
 let last = null;
@@ -202,13 +201,13 @@ $("wa").addEventListener("click", () => {
   calc();
   const L = last;
   const lines = [
-    `Occupation: ${occ}`,
+    `Occupation: ${occ || "-"}`,
     `Monthly income: ${L.inc ? inr(L.inc) : "-"}`,
     `Existing EMIs: ${inr(L.e0)}`,
     `Property value: ${L.pv ? lakh(L.pv) : "-"}`,
     `Loan needed: ${L.want ? lakh(L.want) : "-"}`,
-    `Property: ${$("ps").value}`,
-    `CIBIL: ${$("cb").value}`,
+    `Property: ${$("ps").value || "-"}`,
+    `CIBIL: ${$("cb").value || "-"}`,
     `Age: ${num("age") || "-"}`,
     `Eligible up to: ${L.eligBest ? lakh(L.eligBest) : "-"}`
   ];
@@ -218,6 +217,7 @@ $("wa").addEventListener("click", () => {
 });
 
 addEventListener("pageshow", e => { if (e.persisted) { location.reload(); return; } $("wa").disabled = false; $("waerr").textContent = ""; });
+try { ["me","hlc"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("g-")).forEach(k => localStorage.removeItem(k)); } catch(_) {}
 calc();
 }
 </script>
