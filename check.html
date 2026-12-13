@@ -62,11 +62,11 @@ main{padding:26px 0 40px;display:grid;gap:24px}
 <h2>Your project</h2>
 <p>The more you fill in, the more exact my check. Even the project name alone is enough to start.</p>
 <div class="sec">Property</div>
-<input id="pr" placeholder="Project name (e.g. The Medallion)" aria-label="Project name">
-<input id="bd" placeholder="Builder name" aria-label="Builder name">
-<input id="ar" placeholder="Sector or area, and city" aria-label="Sector or area, and city">
-<input id="tw" placeholder="Tower or flat number" aria-label="Tower or flat number">
-<input id="rr" placeholder="RERA number from the brochure" aria-label="RERA number">
+<input id="pr" placeholder="Project name, e.g. Green Valley Heights" aria-label="Project name">
+<input id="bd" placeholder="Builder name, e.g. ABC Developers" aria-label="Builder name">
+<input id="ar" placeholder="Sector and city, e.g. Sector 115, Mohali" aria-label="Sector or area, and city">
+<input id="tw" placeholder="Tower or flat, e.g. Tower B, Flat 702" aria-label="Tower or flat number">
+<input id="rr" placeholder="RERA number, as printed on the brochure" aria-label="RERA number">
 <select id="st" aria-label="Your situation">
 <option value="">Your situation</option>
 <option>Thinking of booking</option>
@@ -74,11 +74,11 @@ main{padding:26px 0 40px;display:grid;gap:24px}
 <option>Buying resale</option>
 <option>Possession delayed</option>
 </select>
-<textarea id="q" placeholder="Anything worrying you about this project?" aria-label="Your concern"></textarea>
+<textarea id="q" placeholder="Your concern, e.g. Possession is delayed by 2 years" aria-label="Your concern"></textarea>
 <div class="sec">Where to send the result</div>
-<input id="nm" autocomplete="name" placeholder="Your name" aria-label="Your name">
-<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number" aria-label="WhatsApp number">
-<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email ID" aria-label="Email ID">
+<input id="nm" autocomplete="name" placeholder="Your name, e.g. Rahul Sharma" aria-label="Your name">
+<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number, e.g. 98XXXXXXXX" aria-label="WhatsApp number">
+<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email ID, e.g. you@example.com" aria-label="Email ID">
 <div class="err" id="err" role="alert"></div>
 <button class="btn" id="send" type="submit">Check my project</button>
 </form>
@@ -87,22 +87,20 @@ main{padding:26px 0 40px;display:grid;gap:24px}
 
 <script src="config.js?v=4"></script>
 <script>
+try { ["me","hlc"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("g-")).forEach(k => localStorage.removeItem(k)); } catch(_) {}
 const $ = id => document.getElementById(id);
-const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(_) { return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} } };
-const me = store.get("me") || {}; if (me.nm) $("nm").value = me.nm; if (me.ph) $("ph").value = me.ph; if (me.em) $("em").value = me.em;
 ["pr","nm","ph","em"].forEach(i => $(i).addEventListener("input", () => { $("err").textContent = ""; }));
 $("ask").addEventListener("submit", e => {
   e.preventDefault();
   const v = id => $(id).value.trim();
   const pr = v("pr"), bd = v("bd"), ar = v("ar"), tw = v("tw"), rr = v("rr"), st = v("st"), q = v("q"), nm = v("nm");
   const ph = cleanPhone(v("ph")) || v("ph"), em = cleanEmail(v("em")) || v("em");
-  store.set("me", Object.assign(store.get("me") || {}, {nm, ph, em}));
   const details = `Project: ${pr || "-"} | Builder: ${bd || "-"} | Area: ${ar || "-"} | Tower/flat: ${tw || "-"} | RERA no: ${rr || "-"} | Situation: ${st || "-"} | Concern: ${q || "-"}`;
   const msg = `Hi Mohit, please check my project.\nProject: ${pr || "-"}\nBuilder: ${bd || "-"}\nArea: ${ar || "-"}\nTower/flat: ${tw || "-"}\nRERA no: ${rr || "-"}\nSituation: ${st || "-"}\nConcern: ${q || "-"}\nName: ${nm || "-"}\nEmail: ${em || "-"}`;
   $("send").disabled = true; setTimeout(() => { $("send").disabled = false; }, 4000);
   sendLead({name:nm, phone:ph, email:em, city:ar, topic:`Property check: ${pr || "unnamed project"}`, details}, msg, $("err"), !!ph || !em);
 });
-addEventListener("pageshow", () => { $("send").disabled = false; });
+addEventListener("pageshow", e => { $("send").disabled = false; if (e.persisted) $("ask").reset(); });
 </script>
 </body>
 </html>
