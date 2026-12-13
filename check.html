@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your project safe? Free RERA check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131315);--ink:light-dark(#1c1c1e,#f2f2f2);--mute:light-dark(#5f5f66,#a7a7ae);--card:light-dark(#f3f3f4,#1e1e21);--line:light-dark(#dcdcdf,#34343a);--red:light-dark(#c8102e,#ff4d5e);--redbg:light-dark(#fde8eb,#3a1519);--dark:#1c1c1e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+button,input,textarea,select{font:inherit;font-size:16px}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.by{margin-bottom:16px}.ig{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;background:rgba(255,255,255,.08);border-radius:20px;padding:6px 14px}.ig i{font-size:18px;color:#ff6b7a}
+header{background:var(--dark);color:#fff;padding:26px 0 30px}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+header p{color:#c9c9ce;margin:12px 0 0;max-width:60ch}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;margin-bottom:12px}
+main{padding:26px 0 40px;display:grid;gap:24px}
+.what{background:var(--card);border-radius:14px;padding:18px}
+.what h2{font-size:22px;margin-bottom:10px}
+.what ul{margin:0;padding-left:20px}.what li{margin:6px 0}
+.ask{background:var(--dark);color:#fff;border-radius:14px;padding:20px;display:grid;gap:12px}
+.ask h2{font-size:24px}.ask p{margin:0;color:#c9c9ce;font-size:15px}
+.ask input,.ask textarea,.ask select{width:100%;border:1px solid #3a3a40;background:#26262a;color:#fff;border-radius:10px;padding:12px}
+.ask textarea{min-height:90px;resize:vertical}
+.ask .sec{font-size:13px;font-weight:600;color:#ff8f9a;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:14px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.6}
+.err{color:#ffd1d6;font-size:15px;min-height:1em}
+.note{color:var(--mute);font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="by"><a class="ig" href="https://www.instagram.com/fin.real.mohit/" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @fin.real.mohit</a></div>
+<span class="tag">Before you pay any booking amount</span>
+<h1>Is your project safe? Get it checked.</h1>
+<p>Tell me the project. I check its public records and tell you what I find, in plain words.</p>
+</div></header>
+
+<main class="wrap">
+<section class="what">
+<h2>What I check</h2>
+<ul>
+<li>Is the project registered on RERA, and is the registration still valid?</li>
+<li>Promised possession date, and any delay or extension</li>
+<li>RERA orders and consumer court cases against the builder</li>
+<li>Insolvency (NCLT) cases against the builder</li>
+<li>The builder's other projects: delivered on time or stuck?</li>
+<li>Which documents you must ask for before paying (OC, completion certificate)</li>
+</ul>
+</section>
+
+<form class="ask" id="ask" novalidate>
+<h2>Your project</h2>
+<p>The more you fill in, the more exact my check. Even the project name alone is enough to start.</p>
+<div class="sec">Property</div>
+<input id="pr" placeholder="Project name (e.g. The Medallion)" aria-label="Project name">
+<input id="bd" placeholder="Builder name" aria-label="Builder name">
+<input id="ar" placeholder="Sector or area, and city" aria-label="Sector or area, and city">
+<input id="tw" placeholder="Tower or flat number" aria-label="Tower or flat number">
+<input id="rr" placeholder="RERA number from the brochure" aria-label="RERA number">
+<select id="st" aria-label="Your situation">
+<option value="">Your situation</option>
+<option>Thinking of booking</option>
+<option>Already booked, under construction</option>
+<option>Buying resale</option>
+<option>Possession delayed</option>
+</select>
+<textarea id="q" placeholder="Anything worrying you about this project?" aria-label="Your concern"></textarea>
+<div class="sec">Where to send the result</div>
+<input id="nm" autocomplete="name" placeholder="Your name" aria-label="Your name">
+<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number" aria-label="WhatsApp number">
+<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email ID" aria-label="Email ID">
+<div class="err" id="err" role="alert"></div>
+<button class="btn" id="send" type="submit">Check my project</button>
+</form>
+<p class="note">Based on public records, not a legal opinion. For title and land records, get the papers checked by a lawyer.</p>
+</main>
+
+<script src="config.js?v=4"></script>
+<script>
+const $ = id => document.getElementById(id);
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(_) { return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} } };
+const me = store.get("me") || {}; if (me.nm) $("nm").value = me.nm; if (me.ph) $("ph").value = me.ph; if (me.em) $("em").value = me.em;
+["pr","nm","ph","em"].forEach(i => $(i).addEventListener("input", () => { $("err").textContent = ""; }));
+$("ask").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const pr = v("pr"), bd = v("bd"), ar = v("ar"), tw = v("tw"), rr = v("rr"), st = v("st"), q = v("q"), nm = v("nm");
+  const ph = cleanPhone(v("ph")) || v("ph"), em = cleanEmail(v("em")) || v("em");
+  store.set("me", Object.assign(store.get("me") || {}, {nm, ph, em}));
+  const details = `Project: ${pr || "-"} | Builder: ${bd || "-"} | Area: ${ar || "-"} | Tower/flat: ${tw || "-"} | RERA no: ${rr || "-"} | Situation: ${st || "-"} | Concern: ${q || "-"}`;
+  const msg = `Hi Mohit, please check my project.\nProject: ${pr || "-"}\nBuilder: ${bd || "-"}\nArea: ${ar || "-"}\nTower/flat: ${tw || "-"}\nRERA no: ${rr || "-"}\nSituation: ${st || "-"}\nConcern: ${q || "-"}\nName: ${nm || "-"}\nEmail: ${em || "-"}`;
+  $("send").disabled = true; setTimeout(() => { $("send").disabled = false; }, 4000);
+  sendLead({name:nm, phone:ph, email:em, city:ar, topic:`Property check: ${pr || "unnamed project"}`, details}, msg, $("err"), !!ph || !em);
+});
+addEventListener("pageshow", () => { $("send").disabled = false; });
+</script>
+</body>
+</html>
