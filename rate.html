@@ -7,6 +7,8 @@
 <meta name="claude:search" content="A free home loan eligibility and interest rate comparison calculator for Indian home buyers. Enter income, existing EMIs, property value and tenure to see how much you can borrow, the EMI at each bank's starting rate, processing fees and total interest. Bold red, white and charcoal design with a one-tap button to send the result on WhatsApp. Also called a home loan EMI calculator or loan eligibility checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#131315);--ink:light-dark(#1c1c1e,#f2f2f2);--mute:light-dark(#5f5f66,#a7a7ae);--card:light-dark(#f3f3f4,#1e1e21);--line:light-dark(#dcdcdf,#34343a);--red:light-dark(#c8102e,#ff4d5e);--redbg:light-dark(#fde8eb,#3a1519);--dark:#1c1c1e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -22,13 +24,14 @@ button,input,select{font:inherit;font-size:16px}
 <body>
 
 <style>
+.by{margin-bottom:16px}.ig{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;background:rgba(255,255,255,.08);border-radius:20px;padding:6px 14px}.ig i{font-size:18px;color:#ff6b7a}
 header{background:var(--dark);color:#fff;padding:28px 0 30px}
 header h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:16ch}
 header p{color:#c9c9ce;max-width:60ch;margin:12px 0 0}
 .by{font-size:14px;color:#ff6b7a;font-weight:600;margin-bottom:14px}
 </style>
 <header><div class="wrap">
-<div class="by">@fin.real.mohit · banker and home loan advisor</div>
+<div class="by"><a class="ig" href="https://www.instagram.com/fin.real.mohit/" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @fin.real.mohit</a></div>
 <h1>How much home loan can you get?</h1>
 <p>Enter your details to see your eligibility, your EMI at each bank's starting interest rate, and the fees. Free, no sign-up, takes 60 seconds.</p>
 </div></header>
@@ -50,6 +53,7 @@ input,select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(-
 <form id="f" novalidate>
 <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
 <label>WhatsApp number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX"></label>
+<label>Email ID<input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
 <label>City<input id="city" autocomplete="address-level2" placeholder="e.g. Mohali"></label>
 <div><div style="font-weight:500;font-size:15px;margin-bottom:5px">Occupation</div>
 <div class="seg" role="group" aria-label="Occupation"><button type="button" id="sal" aria-pressed="true">Salaried</button><button type="button" id="se" aria-pressed="false">Self-employed</button></div></div>
@@ -65,6 +69,7 @@ input,select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(-
 <label>Your age<input id="age" inputmode="numeric" placeholder="32"></label>
 <label>Tenure<select id="ten"></select></label>
 </div>
+<label>CIBIL score (if you know it)<select id="cb"><option>Don't know</option><option>750 or above</option><option>700 to 749</option><option>650 to 699</option><option>Below 650</option></select></label>
 <label>Property status<select id="ps"><option>Ready to move</option><option>Under construction</option><option>Plot + construction</option><option>Not finalised yet</option></select></label>
 <div class="err" id="ferr" role="alert"></div>
 </form>
@@ -105,7 +110,7 @@ h2{font-size:24px;font-weight:800;margin-bottom:4px}
 <p>Starting rates go to the best profiles. Your real rate depends on your CIBIL score, income and property. Send me this result and I'll tell you which bank will give <em>you</em> the lowest rate.</p>
 <button class="btn" id="wa" type="button">Send me my exact offer</button>
 <div class="err" id="waerr" role="alert"></div>
-<p class="note" style="color:#a7a7ae">Your details are saved, then WhatsApp opens. Or message me at <span id="wanum"></span>.</p>
+<p class="note" style="color:#a7a7ae">Your details reach me instantly, and WhatsApp opens so you can send them there too.</p>
 </div>
 <p class="note">Indicative estimate only, not a loan offer or sanction. Final eligibility and rate are decided by the bank after checking your credit score, documents and the property's legal and technical report.</p>
 </section>
@@ -117,17 +122,17 @@ h2{font-size:24px;font-weight:800;margin-bottom:4px}
 // ===== EDIT THESE =====
 const WA_NUMBER = window.CFG.WA;
 const RATES_UPDATED = "13 Dec 2026";
-// Starting rates after RBI's 4 Dec 2026 repo hike to 6%. SBI 8.10% confirmed by Mohit, 13 Dec 2026.
+// Starting rates, Dec 2026. SBI 8.10% confirmed by Mohit. HDFC 8.10% = its own banner. ICICI 9.25% = its own page on 6 Dec (CIBIL 800). BoB 7.90% = old 7.40% + 0.50% hike (estimate).
 const BANKS = [
   {n:"SBI", t:"Government", r:8.10, fee:0.35, min:2000, max:10000},
   {n:"Bank of Baroda", t:"Government", r:7.90, fee:0.25, min:2500, max:10000},
-  {n:"HDFC Bank", t:"Private", r:8.60, fee:0.50, min:3000, max:15000},
+  {n:"HDFC Bank", t:"Private", r:8.10, fee:0.50, min:3000, max:15000},
   {n:"ICICI Bank", t:"Private", r:9.25, fee:0.50, min:3000, max:12500}
 ];
 // ======================
 
 const $ = id => document.getElementById(id);
-const ids = ["name","phone","city","inc","emi0","pv","want","age","ten","ps"];
+const ids = ["name","phone","email","city","cb","inc","emi0","pv","want","age","ten","ps"];
 let occ = "Salaried";
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const lakh = n => n >= 1e7 ? "₹" + (n/1e7).toFixed(2).replace(/\.?0+$/,"") + " crore" : "₹" + (n/1e5).toFixed(1).replace(/\.0$/,"") + " lakh";
@@ -138,8 +143,6 @@ const pvOf = (e, rate, yrs) => { const r = rate/1200, n = yrs*12; return e*((1+r
 for (let y = 30; y >= 5; y -= 5) $("ten").insertAdjacentHTML("beforeend", `<option value="${y}">${y} years</option>`);
 $("ten").insertAdjacentHTML("afterbegin", `<option value="auto">Longest allowed</option>`);
 $("ten").value = "auto";
-$("wanum").textContent = "+" + WA_NUMBER;
-if (!hasWA()) $("wanum").parentElement.hidden = true;
 
 function maxTenure(){
   const age = num("age"), cap = occ === "Salaried" ? 60 : 65;
@@ -148,7 +151,7 @@ function maxTenure(){
   if (pick !== "auto") t = Math.min(+pick, t > 0 ? t : +pick);
   return Math.max(t, 0);
 }
-function foir(inc){ return inc <= 50000 ? 0.5 : inc <= 100000 ? 0.55 : 0.6; }
+function foir(){ return occ === "Salaried" ? 0.7 : 0.8; } // FOIR as set by Mohit: salaried 70%, self-employed 80%
 function ltvCap(pv){ if (!pv) return Infinity; return pv * (pv <= 3e6 ? 0.9 : pv <= 7.5e6 ? 0.8 : 0.75); }
 
 let last = null;
@@ -157,7 +160,7 @@ function calc(){
   $("ferr").textContent = "";
   if (!inc) { $("elig").textContent = "—"; $("eligNote").textContent = "Fill in your income to see your eligibility."; }
   if (num("age") && yrs < 5) $("ferr").textContent = "At this age the tenure left is very short. Banks may still lend with a younger co-applicant.";
-  const room = inc * foir(inc) - e0;
+  const room = inc * foir() - e0;
   const capL = ltvCap(pv);
   const best = BANKS.reduce((a,b) => a.r <= b.r ? a : b);
   let eligBest = 0;
@@ -166,7 +169,7 @@ function calc(){
     else {
       eligBest = Math.min(pvOf(room, best.r, yrs), capL);
       $("elig").textContent = lakh(eligBest);
-      const lim = capL < pvOf(room, best.r, yrs) ? `Limited by the bank's loan-to-value rule: up to ${Math.round(capL/pv*100)}% of the property value.` : `Based on ${Math.round(foir(inc)*100)}% of your income going to EMIs, over ${yrs} years.`;
+      const lim = capL < pvOf(room, best.r, yrs) ? `Limited by the bank's loan-to-value rule: up to ${Math.round(capL/pv*100)}% of the property value.` : `Based on ${Math.round(foir()*100)}% of your income going to EMIs, over ${yrs} years.`;
       $("eligNote").textContent = lim + (want && want > eligBest ? ` Your ${lakh(want)} ask is above this. A co-applicant's income can close the gap.` : "");
     }
   }
@@ -191,27 +194,26 @@ $("f").addEventListener("submit", e => e.preventDefault());
 const setOcc = o => { occ = o; $("sal").setAttribute("aria-pressed", o==="Salaried"); $("se").setAttribute("aria-pressed", o!=="Salaried"); calc(); };
 $("sal").addEventListener("click", () => setOcc("Salaried"));
 $("se").addEventListener("click", () => setOcc("Self-employed"));
-["name","phone","inc"].forEach(i => $(i).addEventListener("input", () => { $("waerr").textContent = ""; }));
+["name","phone","email","inc"].forEach(i => $(i).addEventListener("input", () => { $("waerr").textContent = ""; }));
 
 $("wa").addEventListener("click", () => {
-  const name = $("name").value.trim(), ph = cleanPhone($("phone").value);
-  const bad = !name ? ["name","Enter your name first."] : !ph ? ["phone","Enter a valid 10-digit WhatsApp number."] : !num("inc") ? ["inc","Enter your monthly income first."] : null;
-  if (bad) { $("waerr").textContent = bad[1]; $(bad[0]).focus(); return; }
+  const name = $("name").value.trim(), phRaw = $("phone").value.trim(), emRaw = $("email").value.trim(), ph = cleanPhone(phRaw) || phRaw, em = cleanEmail(emRaw) || emRaw;
   calc();
   const L = last;
   const lines = [
     `Occupation: ${occ}`,
-    `Monthly income: ${inr(L.inc)}`,
+    `Monthly income: ${L.inc ? inr(L.inc) : "-"}`,
     `Existing EMIs: ${inr(L.e0)}`,
     `Property value: ${L.pv ? lakh(L.pv) : "-"}`,
     `Loan needed: ${L.want ? lakh(L.want) : "-"}`,
     `Property: ${$("ps").value}`,
+    `CIBIL: ${$("cb").value}`,
     `Age: ${num("age") || "-"}`,
     `Eligible up to: ${L.eligBest ? lakh(L.eligBest) : "-"}`
   ];
-  const msg = ["Hi Mohit, I checked my home loan eligibility on your calculator.", `Name: ${name}`, `WhatsApp: ${ph}`, `City: ${$("city").value.trim() || "-"}`, ...lines, "Please share my exact offer."].join("\n");
+  const msg = ["Hi Mohit, I checked my home loan eligibility on your calculator.", `Name: ${name || "-"}`, `WhatsApp: ${ph || "-"}`, `Email: ${em || "-"}`, `City: ${$("city").value.trim() || "-"}`, ...lines, "Please share my exact offer."].join("\n");
   $("wa").disabled = true;
-  sendLead({name, phone: ph, city: $("city").value.trim(), topic: "Rate calculator", details: lines.join(" | ")}, msg, $("waerr"));
+  sendLead({name, phone: ph, email: em, city: $("city").value.trim(), topic: "Rate calculator", details: lines.join(" | ")}, msg, $("waerr"));
 });
 
 try { const s = JSON.parse(localStorage.getItem("hlc") || "null"); if (s) { ids.forEach(i => { if (s[i] != null) $(i).value = s[i]; }); if (s.occ) occ = s.occ; setOcc(occ); } } catch(_) {}

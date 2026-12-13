@@ -7,6 +7,8 @@
 <meta name="claude:search" content="A library of free property buying and home loan guides for Indian home buyers: checklists for checking a property before purchase, buying under-construction flats, and getting a home loan as a self-employed person. Each guide has tickable steps, red flags and a box to ask a question on WhatsApp. Bold red, white and charcoal design, like a buyer's handbook or due diligence checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#131315);--ink:light-dark(#1c1c1e,#f2f2f2);--mute:light-dark(#5f5f66,#a7a7ae);--card:light-dark(#f3f3f4,#1e1e21);--line:light-dark(#dcdcdf,#34343a);--red:light-dark(#c8102e,#ff4d5e);--redbg:light-dark(#fde8eb,#3a1519);--dark:#1c1c1e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -23,15 +25,14 @@ a{color:var(--red)}
 <body>
 
 <style>
+.by{margin-bottom:16px}.ig{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;background:rgba(255,255,255,.08);border-radius:20px;padding:6px 14px}.ig i{font-size:18px;color:#ff6b7a}
 header{background:var(--dark);color:#fff;padding:26px 0 30px}
-.by{font-size:14px;color:#ff6b7a;font-weight:600;margin-bottom:12px}
-.by a{color:#ff6b7a;text-decoration:none}
 header h1{font-size:clamp(30px,5vw,46px);font-weight:800}
 header p{color:#c9c9ce;margin:12px 0 0;max-width:60ch}
 .tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;margin-bottom:12px}
 </style>
 <header><div class="wrap">
-<div class="by"><a href="#">@fin.real.mohit · banker and property advisor</a></div>
+<div class="by"><a class="ig" href="https://www.instagram.com/fin.real.mohit/" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @fin.real.mohit</a></div>
 <div id="htag"></div>
 <h1 id="ht">Free guides for property buyers</h1>
 <p id="hp">Checklists I use before any property deal or home loan file. Pick your topic.</p>
@@ -77,6 +78,19 @@ const WA_NUMBER = window.CFG.WA;
 const CALC_URL = "rate.html";
 // One entry per reel topic. id = the part after # in the link you DM.
 const GUIDES = [
+ {id:"cibil-score", tag:"Home loan", title:"CIBIL score: what banks check before your home loan",
+  intro:"Your CIBIL score decides two things: whether the bank says yes, and the interest rate you pay for the next 20 years. Fix these before you apply.",
+  steps:[
+   ["Know your score before the bank does","Every credit bureau must give you one free full credit report a year. Download yours from the CIBIL website and read the whole report, not just the number."],
+   ["Aim for 750 or more","Banks give their lowest interest rates to the best scores, often 750 or 800 and above. Below 700, approval gets harder and the rate usually goes up."],
+   ["Pay every EMI and card bill on time","Your payment history matters most. Even one payment 30 days late stays on your report and pulls the score down."],
+   ["Use less than 30% of your credit card limit","Using most of your limit every month looks risky to banks, even if you pay in full."],
+   ["Fix errors in your report","Wrong loans, wrong late payments or someone else's account can appear in your report. Raise a dispute on the CIBIL website; under RBI rules, complaints must be resolved within 30 days."],
+   ["Close loans properly, don't settle","\"Settled\" on a loan or card hurts your score for years. Pay the full dues, get it marked \"Closed\", and keep the no-dues letter."],
+   ["Don't apply at many banks together","Every loan or card application is a hard enquiry. Several in a few weeks make you look desperate for credit. Check eligibility first, then apply at the right bank."]],
+  flags:["Agents who promise to \"clear\" or \"fix\" your CIBIL for a fee","A \"Settled\" or \"Written off\" status anywhere in your report","You stood guarantor for someone's loan and they are missing EMIs: it shows on your report too","Closing your oldest credit card just before applying"],
+  cta:"Share your CIBIL score. I'll tell you how to take it above 750",
+  ask:"e.g. My score is 712 and I have one settled credit card. How do I improve it?"},
  {id:"oc-refund", tag:"Property", title:"Builder has no OC? How to get your money back",
   intro:"Without an occupancy certificate (OC), possession is not complete. RERA gives you two choices: take your money back with interest, or get interest for every month of delay.",
   steps:[
@@ -146,14 +160,15 @@ function guide(g){
   ${g.calc ? `<div class="calc"><p>See your eligibility and EMI at each bank</p><a href="${CALC_URL}">Open the calculator</a></div>` : ""}
   <form class="ask" id="ask" novalidate>
    <h2>${esc(g.cta || "Ask me about your case")}</h2>
-   <p>Every property and every loan file is different. Send me your question and I'll reply personally on WhatsApp.</p>
+   <p>Every property and every loan file is different. Send me your question and I'll reply personally.</p>
    <input id="nm" autocomplete="name" placeholder="Your name" aria-label="Your name">
    <input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number" aria-label="WhatsApp number">
+   <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email ID" aria-label="Email ID">
    <input id="ct" autocomplete="address-level2" placeholder="City" aria-label="City">
    <textarea id="q" placeholder="${esc(g.ask)}" aria-label="Your question"></textarea>
    <div class="err" id="err" role="alert"></div>
    <button class="btn" id="send" type="submit">Send to Mohit</button>
-   <p class="note" style="color:#a7a7ae">Your details are saved, then WhatsApp opens. Or message +${esc(WA_NUMBER)} directly.</p>
+   <p class="note" style="color:#a7a7ae">Your details reach me instantly, and WhatsApp opens so you can send them there too.</p>
   </form>
   ${hasWA() ? "" : "<style>#ask .note{display:none}</style>"}
   <p class="note">General information for buyers, not legal advice. For a specific property, get the papers checked by a lawyer.</p>
@@ -164,18 +179,16 @@ function guide(g){
     const arr = [...document.querySelectorAll(".steps input")].map(x => x.checked);
     c.closest("li").classList.toggle("done", c.checked); store.set("g-" + g.id, arr); prog();
   }));
-  const me = store.get("me") || {}; if (me.nm) $("nm").value = me.nm; if (me.ct) $("ct").value = me.ct; if (me.ph) $("ph").value = me.ph;
-  ["nm","ph","q"].forEach(i => $(i).addEventListener("input", () => { $("err").textContent = ""; }));
+  const me = store.get("me") || {}; if (me.nm) $("nm").value = me.nm; if (me.ct) $("ct").value = me.ct; if (me.ph) $("ph").value = me.ph; if (me.em) $("em").value = me.em;
+  ["nm","ph","em","q"].forEach(i => $(i).addEventListener("input", () => { $("err").textContent = ""; }));
   $("ask").addEventListener("submit", e => {
     e.preventDefault();
-    const nm = $("nm").value.trim(), q = $("q").value.trim(), ct = $("ct").value.trim(), ph = cleanPhone($("ph").value);
-    const bad = !nm ? ["nm","Enter your name first."] : !ph ? ["ph","Enter a valid 10-digit WhatsApp number."] : !q ? ["q","Type your question first."] : null;
-    if (bad) { $("err").textContent = bad[1]; $(bad[0]).focus(); return; }
-    store.set("me", {nm, ct, ph});
+    const nm = $("nm").value.trim(), q = $("q").value.trim(), ct = $("ct").value.trim(), phRaw = $("ph").value.trim(), emRaw = $("em").value.trim(), ph = cleanPhone(phRaw) || phRaw, em = cleanEmail(emRaw) || emRaw;
+    store.set("me", {nm, ct, ph, em});
     const ticked = [...document.querySelectorAll(".steps input")].filter(x => x.checked).length;
-    const msg = `Hi Mohit, I read your guide: ${g.title}\nName: ${nm}\nWhatsApp: ${ph}\nCity: ${ct || "-"}\nChecks done: ${ticked} of ${g.steps.length}\nMy question: ${q}`;
+    const msg = `Hi Mohit, I read your guide: ${g.title}\nName: ${nm || "-"}\nWhatsApp: ${ph || "-"}\nEmail: ${em || "-"}\nCity: ${ct || "-"}\nChecks done: ${ticked} of ${g.steps.length}\nMy question: ${q || "-"}`;
     $("send").disabled = true;
-    sendLead({name:nm, phone:ph, city:ct, topic:g.title, details:`Checks done: ${ticked}/${g.steps.length}. Question: ${q}`}, msg, $("err"));
+    sendLead({name:nm, phone:ph, email:em, city:ct, topic:g.title, details:`Checks done: ${ticked}/${g.steps.length}. Question: ${q || "-"}`}, msg, $("err"));
   });
   window.scrollTo(0,0);
 }
