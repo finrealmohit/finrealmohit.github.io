@@ -70,7 +70,7 @@ main{padding:26px 0 40px;display:grid;gap:28px}
 </style>
 <div class="wrap"><main id="m"></main></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=4"></script>
 <script>
 {
 // ===== EDIT THESE =====
@@ -187,7 +187,7 @@ function guide(g){
     store.set("me", {nm, ct, ph, em});
     const ticked = [...document.querySelectorAll(".steps input")].filter(x => x.checked).length;
     const msg = `Hi Mohit, I read your guide: ${g.title}\nName: ${nm || "-"}\nWhatsApp: ${ph || "-"}\nEmail: ${em || "-"}\nCity: ${ct || "-"}\nChecks done: ${ticked} of ${g.steps.length}\nMy question: ${q || "-"}`;
-    $("send").disabled = true;
+    $("send").disabled = true; setTimeout(() => { const b = $("send"); if (b) b.disabled = false; }, 4000);
     sendLead({name:nm, phone:ph, email:em, city:ct, topic:g.title, details:`Checks done: ${ticked}/${g.steps.length}. Question: ${q || "-"}`}, msg, $("err"));
   });
   window.scrollTo(0,0);
@@ -195,6 +195,7 @@ function guide(g){
 
 function route(){ const g = GUIDES.find(x => x.id === location.hash.slice(1)); g ? guide(g) : home(); }
 addEventListener("hashchange", route);
+addEventListener("pageshow", () => { const b = $("send"); if (b) b.disabled = false; });
 route();
 }
 </script>

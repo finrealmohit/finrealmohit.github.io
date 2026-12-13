@@ -116,18 +116,19 @@ h2{font-size:24px;font-weight:800;margin-bottom:4px}
 </section>
 </main></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=4"></script>
 <script>
 {
 // ===== EDIT THESE =====
 const WA_NUMBER = window.CFG.WA;
 const RATES_UPDATED = "13 Dec 2026";
-// Starting rates, Dec 2026. SBI 8.10% confirmed by Mohit. HDFC 8.10% = its own banner. ICICI 9.25% = its own page on 6 Dec (CIBIL 800). BoB 7.90% = old 7.40% + 0.50% hike (estimate).
+// Starting rates, Dec 2026. SBI 8.10% confirmed by Mohit. HDFC 8.10% = its own banner. ICICI 8.30% and Bajaj 9.00% set by Mohit, 13 Dec 2026. BoB 7.90% = BRLLR 8.65% - 0.75%.
 const BANKS = [
   {n:"SBI", t:"Government", r:8.10, fee:0.35, min:2000, max:10000},
   {n:"Bank of Baroda", t:"Government", r:7.90, fee:0.25, min:2500, max:10000},
   {n:"HDFC Bank", t:"Private", r:8.10, fee:0.50, min:3000, max:15000},
-  {n:"ICICI Bank", t:"Private", r:9.25, fee:0.50, min:3000, max:12500}
+  {n:"ICICI Bank", t:"Private", r:8.30, fee:0.50, min:3000, max:12500},
+  {n:"Bajaj Housing Finance", t:"NBFC", r:9.00, fee:1.00, min:10000, max:100000}
 ];
 // ======================
 
@@ -212,10 +213,11 @@ $("wa").addEventListener("click", () => {
     `Eligible up to: ${L.eligBest ? lakh(L.eligBest) : "-"}`
   ];
   const msg = ["Hi Mohit, I checked my home loan eligibility on your calculator.", `Name: ${name || "-"}`, `WhatsApp: ${ph || "-"}`, `Email: ${em || "-"}`, `City: ${$("city").value.trim() || "-"}`, ...lines, "Please share my exact offer."].join("\n");
-  $("wa").disabled = true;
+  $("wa").disabled = true; setTimeout(() => { $("wa").disabled = false; }, 4000);
   sendLead({name, phone: ph, email: em, city: $("city").value.trim(), topic: "Rate calculator", details: lines.join(" | ")}, msg, $("waerr"));
 });
 
+addEventListener("pageshow", () => { $("wa").disabled = false; $("waerr").textContent = ""; });
 try { const s = JSON.parse(localStorage.getItem("hlc") || "null"); if (s) { ids.forEach(i => { if (s[i] != null) $(i).value = s[i]; }); if (s.occ) occ = s.occ; setOcc(occ); } } catch(_) {}
 calc();
 }
