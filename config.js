@@ -1,13 +1,17 @@
 // ===== Site settings: the only place to change your number or form =====
 window.CFG = {
-  WA: "91XXXXXXXXXX", // WhatsApp number with 91, no + or spaces
+  WA: "918283040096", // WhatsApp number with 91, no + or spaces
   FORM: {             // Google Form: filled in from your pre-filled link
-    action: "",       // https://docs.google.com/forms/d/e/<id>/formResponse
-    name: "", phone: "", city: "", topic: "", details: ""   // entry.XXXX ids
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSehK_cOP4-3fmSC9f7ePkFiNv6q3tOAN4v_2MykQr4va0Lx9g/formResponse",
+    name: "entry.1508667213", phone: "entry.574052891", city: "entry.257654807",
+    topic: "entry.752293112", details: "entry.143064552"
   }
 };
 
 // Clean a typed Indian mobile number to 10 digits, or "" if invalid
+// True once a real number is set
+window.hasWA = () => !/X/i.test(window.CFG.WA);
+
 window.cleanPhone = function (v) {
   let d = String(v || "").replace(/\D/g, "");
   if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
@@ -30,6 +34,8 @@ window.sendLead = async function (lead, waText, statusEl) {
       ]);
     } catch (_) {}
   }
-  if (statusEl) statusEl.textContent = "Saved. Opening WhatsApp… If it doesn't open, don't worry: your details have reached me and I'll call you within 24 hours.";
+  if (statusEl) statusEl.textContent = F.action
+    ? "Saved. Opening WhatsApp… If it doesn't open, don't worry: your details have reached me and I'll call you within 24 hours."
+    : "Opening WhatsApp… Please press send there so your message reaches me.";
   location.href = `https://wa.me/${window.CFG.WA}?text=${encodeURIComponent(waText)}`;
 };

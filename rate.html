@@ -96,7 +96,7 @@ h2{font-size:24px;font-weight:800;margin-bottom:4px}
 </div>
 <div>
 <h2 id="cmpTitle">EMI by bank</h2>
-<p class="sub" id="cmpSub">At each bank's starting interest rate after the December 2026 repo hike.</p>
+<p class="sub" id="cmpSub">At each bank's latest published starting interest rate.</p>
 <div id="rows"></div>
 <p class="note" id="rateNote"></p>
 </div>
@@ -117,9 +117,9 @@ h2{font-size:24px;font-weight:800;margin-bottom:4px}
 // ===== EDIT THESE =====
 const WA_NUMBER = window.CFG.WA;
 const RATES_UPDATED = "13 Dec 2026";
-// Rates after RBI's 4 Dec 2026 repo hike to 6%. SBI had not repriced as of 6 Dec: update when it does.
+// Starting rates after RBI's 4 Dec 2026 repo hike to 6%. SBI 8.10% confirmed by Mohit, 13 Dec 2026.
 const BANKS = [
-  {n:"SBI", t:"Government", r:7.50, fee:0.35, min:2000, max:10000},
+  {n:"SBI", t:"Government", r:8.10, fee:0.35, min:2000, max:10000},
   {n:"Bank of Baroda", t:"Government", r:7.90, fee:0.25, min:2500, max:10000},
   {n:"HDFC Bank", t:"Private", r:8.60, fee:0.50, min:3000, max:15000},
   {n:"ICICI Bank", t:"Private", r:9.25, fee:0.50, min:3000, max:12500}
@@ -139,6 +139,7 @@ for (let y = 30; y >= 5; y -= 5) $("ten").insertAdjacentHTML("beforeend", `<opti
 $("ten").insertAdjacentHTML("afterbegin", `<option value="auto">Longest allowed</option>`);
 $("ten").value = "auto";
 $("wanum").textContent = "+" + WA_NUMBER;
+if (!hasWA()) $("wanum").parentElement.hidden = true;
 
 function maxTenure(){
   const age = num("age"), cap = occ === "Salaried" ? 60 : 65;
@@ -172,10 +173,10 @@ function calc(){
   const loan = want || eligBest || 5e6;
   const t = yrs >= 1 ? yrs : 20;
   $("cmpTitle").textContent = `EMI on ${lakh(loan)} for ${t} years`;
-  $("cmpSub").textContent = want ? "At each bank's starting interest rate after the December 2026 repo hike." : (eligBest ? "On your eligible amount, at each bank's starting interest rate after the December 2026 repo hike." : "Example amount. Enter the loan you want to see yours.");
+  $("cmpSub").textContent = want ? "At each bank's latest published starting interest rate." : (eligBest ? "On your eligible amount, at each bank's latest published starting interest rate." : "Example amount. Enter the loan you want to see yours.");
   const rows = BANKS.map(b => { const m = emiOf(loan, b.r, t); const fee = Math.min(Math.max(loan*b.fee/100, b.min), b.max)*1.18; return {...b, m, fee, tot: m*t*12 - loan}; }).sort((a,b) => a.m - b.m);
   const hi = rows[rows.length-1].m;
-  $("rows").innerHTML = rows.map((b,i) => `<div class="row${i===0?" best":""}"><div class="bank">${b.n}<small>${b.t} · ${b.r.toFixed(2)}%</small>${i===0?'<span class="tag">Lowest EMI</span>':""}</div><div class="bar" aria-hidden="true"><i style="width:${(b.m/hi*100).toFixed(1)}%"></i></div><div class="amt">${inr(b.m)}/mo<small>Interest ${lakh(b.tot)} · Fee ~${inr(b.fee)}</small></div></div>`).join("");
+  $("rows").innerHTML = rows.map((b,i) => `<div class="row${i===0?" best":""}"><div class="bank">${b.n}<small>${b.t} · ${b.r.toFixed(2)}%${b.note ? " · " + b.note : ""}</small>${i===0?'<span class="tag">Lowest EMI</span>':""}</div><div class="bar" aria-hidden="true"><i style="width:${(b.m/hi*100).toFixed(1)}%"></i></div><div class="amt">${inr(b.m)}/mo<small>Interest ${lakh(b.tot)} · Fee ~${inr(b.fee)}</small></div></div>`).join("");
   const diff = rows[rows.length-1].tot - rows[0].tot;
   $("rateNote").textContent = `Choosing ${rows[0].n} over ${rows[rows.length-1].n} saves about ${lakh(diff)} in interest over the loan. Processing fee includes 18% GST. RBI raised the repo rate to 6% on 4 Dec 2026; rates shown were checked ${RATES_UPDATED} and can change any week.`;
   last = {inc, e0, pv, want, yrs:t, eligBest, best: rows[0]};

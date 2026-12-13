@@ -155,6 +155,7 @@ function guide(g){
    <button class="btn" id="send" type="submit">Send to Mohit</button>
    <p class="note" style="color:#a7a7ae">Your details are saved, then WhatsApp opens. Or message +${esc(WA_NUMBER)} directly.</p>
   </form>
+  ${hasWA() ? "" : "<style>#ask .note{display:none}</style>"}
   <p class="note">General information for buyers, not legal advice. For a specific property, get the papers checked by a lawyer.</p>
   <a class="back" href="#">← All guides</a>`;
   const prog = () => { const n = document.querySelectorAll(".steps input:checked").length; $("prog").textContent = `${n} of ${g.steps.length} checked`; };
