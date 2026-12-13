@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property and home loan guides</title>
+<meta name="claude:search" content="A library of free property buying and home loan guides for Indian home buyers: checklists for checking a property before purchase, buying under-construction flats, and getting a home loan as a self-employed person. Each guide has tickable steps, red flags and a box to ask a question on WhatsApp. Bold red, white and charcoal design, like a buyer's handbook or due diligence checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131315);--ink:light-dark(#1c1c1e,#f2f2f2);--mute:light-dark(#5f5f66,#a7a7ae);--card:light-dark(#f3f3f4,#1e1e21);--line:light-dark(#dcdcdf,#34343a);--red:light-dark(#c8102e,#ff4d5e);--redbg:light-dark(#fde8eb,#3a1519);--dark:#1c1c1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+button,input,textarea{font:inherit;font-size:16px}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--dark);color:#fff;padding:26px 0 30px}
+.by{font-size:14px;color:#ff6b7a;font-weight:600;margin-bottom:12px}
+.by a{color:#ff6b7a;text-decoration:none}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+header p{color:#c9c9ce;margin:12px 0 0;max-width:60ch}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;margin-bottom:12px}
+</style>
+<header><div class="wrap">
+<div class="by"><a href="#">@fin.real.mohit · banker and property advisor</a></div>
+<div id="htag"></div>
+<h1 id="ht">Free guides for property buyers</h1>
+<p id="hp">Checklists I use before any property deal or home loan file. Pick your topic.</p>
+</div></header>
+
+<style>
+main{padding:26px 0 40px;display:grid;gap:28px}
+.list{display:grid;gap:12px}
+.item{display:block;background:var(--card);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);border:1px solid transparent}
+.item:hover{border-color:var(--red)}
+.item h3{font-size:20px;margin:4px 0 6px}.item p{margin:0;color:var(--mute);font-size:15px}
+.item .tag{margin:0}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{background:var(--card);border-radius:14px;padding:16px 16px 16px 58px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.steps input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
+.steps h3{font-size:18px;margin-bottom:4px}.steps p{margin:0;color:var(--mute);font-size:15px}
+.done h3{text-decoration:line-through;color:var(--mute)}
+.prog{font-size:14px;color:var(--mute)}
+.flags{background:var(--redbg);border-radius:14px;padding:18px}
+.flags h2{font-size:22px;margin-bottom:8px;color:var(--red)}
+.flags ul{margin:0;padding-left:20px}.flags li{margin:6px 0}
+.ask{background:var(--dark);color:#fff;border-radius:14px;padding:20px;display:grid;gap:12px}
+.ask h2{font-size:24px}.ask p{margin:0;color:#c9c9ce;font-size:15px}
+.ask input,.ask textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid #3a3a40;background:#26262a;color:#fff}
+.ask textarea{min-height:96px;resize:vertical}
+.btn{width:100%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#25d366;color:#0b2a17;font-weight:700;text-decoration:none;font-size:17px}
+.err{color:#ff8a95;font-size:13px}
+.calc{background:var(--card);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.calc p{margin:0;font-weight:600}
+.calc a{background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 16px;min-height:44px}
+.note{font-size:13px;color:var(--mute)}
+.back{font-weight:600;text-decoration:none}
+</style>
+<div class="wrap"><main id="m"></main></div>
+
+<script src="config.js"></script>
+<script>
+{
+// ===== EDIT THESE =====
+const WA_NUMBER = window.CFG.WA;
+const CALC_URL = "rate.html";
+// One entry per reel topic. id = the part after # in the link you DM.
+const GUIDES = [
+ {id:"oc-refund", tag:"Property", title:"Builder has no OC? How to get your money back",
+  intro:"Without an occupancy certificate (OC), possession is not complete. RERA gives you two choices: take your money back with interest, or get interest for every month of delay.",
+  steps:[
+   ["Confirm the OC status","Ask the builder in writing for a copy of the OC. Also check your project's page on your state's RERA website and with the local development authority or municipal body."],
+   ["Collect your papers","Keep your allotment letter, builder-buyer agreement, every payment receipt, bank statements showing payments, and all emails or letters about the possession date."],
+   ["Note the possession date you were promised","Your agreement and the project's RERA registration state a completion date. Delay beyond that date is what gives you the right to claim."],
+   ["Decide: refund or stay","Under Section 18 of the RERA Act, if the builder fails to give possession as per the agreement, you can withdraw and get your money back with interest, or stay in the project and get interest for every month of delay till possession."],
+   ["Send a written notice","Write to the builder by email and registered post asking for the OC and possession, or your refund with interest, within a fixed time. Keep proof of sending."],
+   ["File a RERA complaint","If the builder does not act, file a complaint online on your state's RERA portal with your documents. Many buyers file it themselves; take a lawyer's help in complex cases."]],
+  flags:["Builder asks you to take \"fit-out\" or \"soft\" possession without an OC","Builder asks you to sign a letter giving up delay claims before handing over keys","Your bank keeps releasing loan instalments while construction has stopped","Builder offers a small discount if you drop the complaint"],
+  cta:"Send me your project name. I'll check its RERA status for free",
+  ask:"e.g. Project: ___, Mohali. Possession was due in 2024, still no OC. Can I get a refund?"},
+ {id:"property-checks", tag:"Property", title:"5 checks before you buy any property",
+  intro:"Most property disputes start with one paper nobody checked. Do these five before you pay any token money.",
+  steps:[
+   ["Check the title chain","Ask for the ownership documents of the last 30 years. Every sale deed must connect, owner to owner, and end in the seller's name. Get a lawyer's title search report."],
+   ["Make sure there is no loan on it","If the seller ever took a loan on the property, ask for the bank's closure letter and the original documents back from the bank. You can also search the property on CERSAI."],
+   ["Check approvals","Ask for the approved building plan, and for a colony or project the licence and change of land use (CLU). Without approvals you may face registry problems and most banks will not give a loan."],
+   ["Check revenue records","The jamabandi (fard) and mutation must show the seller as owner of the exact khasra number being sold. A sale deed alone is not enough."],
+   ["Search for court cases","Search the seller's name and the property on the eCourts portal, and ask neighbours. For a built property, also ask for the occupancy or completion certificate."]],
+  flags:["Seller is selling through a GPA or power of attorney, not as owner","Price far below the market rate for the area","Seller pushes you to pay token money the same day","Original documents are \"with a relative\" or \"lost\""],
+  ask:"e.g. The seller has only a GPA. Is it safe?"},
+ {id:"under-construction", tag:"Property", title:"Buying under construction? 6 checks before you pay the builder",
+  intro:"An under-construction flat is cheaper on paper. These checks decide whether you get possession on time or get stuck for years.",
+  steps:[
+   ["Check RERA registration","Search the project on your state's RERA website. Note the completion date the builder has declared there, not the one in the brochure."],
+   ["Read the quarterly progress updates","Registered projects must upload progress on the RERA site. If updates have stopped, ask why before you pay."],
+   ["Check which banks have approved the project","Banks approve a project only after checking its papers. If no major bank has approved it, treat that as a warning."],
+   ["Never pay more than 10% before the agreement","Under RERA, the builder cannot take more than 10% of the cost before a registered agreement for sale. Insist on the agreement."],
+   ["Choose a construction-linked payment plan","Pay as floors are built, not upfront. Under RERA, 70% of buyer money must go into a separate escrow account for that project."],
+   ["Understand pre-EMI before you sign","During construction you pay only interest (pre-EMI). If possession is delayed, you keep paying interest while the principal does not reduce, and often rent too."]],
+  flags:["\"No EMI till possession\" subvention offers: if the builder stops paying, the bank recovers from you","Big discount for paying 50% or more upfront","Project missing from the RERA website","Possession date in the agreement is later than the RERA date"],
+  ask:"e.g. My builder is asking 30% before the agreement. What should I do?"},
+ {id:"self-employed-loan", tag:"Home loan", title:"Self-employed? How to get your home loan approved",
+  intro:"Banks reject self-employed files mostly on paperwork, not income. Fix these before you apply.",
+  steps:[
+   ["Show your real income in your ITR","Banks calculate eligibility from the profit in your ITR, not your turnover. Showing very low profit to save tax directly reduces your loan amount."],
+   ["Keep 2 to 3 years of ITR ready","Most banks want at least 2 to 3 years of filed returns, with computation of income and audited financials where applicable."],
+   ["Prove the business is running","Keep GST registration and returns, Udyam or shop licence, and proof of business vintage. Most banks prefer 3 years of continuous business."],
+   ["Clean up 12 months of bank statements","Banks read your current account closely. Cheque bounces and very low average balances hurt approval."],
+   ["Check your CIBIL score first","Aim for 750 or more. Get your report, fix errors, and do not apply at many banks at once: every application is a hard enquiry."],
+   ["Add a co-applicant","A spouse or parent with income can raise your eligibility and often your approval chances."]],
+  flags:["Cash income that is not in your ITR does not count","Filing all ITRs together just before applying looks suspicious to banks","Applying at five banks together lowers your CIBIL score"],
+  ask:"e.g. My ITR shows ₹6 lakh profit. How much loan can I get?", calc:true}
+];
+// ======================
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(_) { return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} } };
+
+function home(){
+  $("htag").innerHTML = ""; $("ht").textContent = "Free guides for property buyers";
+  $("hp").textContent = "Checklists I use before any property deal or home loan file. Pick your topic.";
+  $("m").innerHTML = `<div class="list">${GUIDES.map(g => `<a class="item" href="#${g.id}"><span class="tag">${esc(g.tag)}</span><h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p></a>`).join("")}</div>
+  <div class="calc"><p>How much home loan can you get?</p><a href="${CALC_URL}">Check in 60 seconds</a></div>`;
+}
+
+function guide(g){
+  const done = store.get("g-" + g.id) || [];
+  $("htag").innerHTML = `<span class="tag">${esc(g.tag)}</span>`;
+  $("ht").textContent = g.title; $("hp").textContent = g.intro;
+  $("m").innerHTML = `
+  <div class="prog" id="prog"></div>
+  <ol class="steps">${g.steps.map((s,i) => `<li class="${done[i]?"done":""}"><label><input type="checkbox" data-i="${i}" ${done[i]?"checked":""}><span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></span></label></li>`).join("")}</ol>
+  <div class="flags"><h2>Red flags: stop and ask</h2><ul>${g.flags.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
+  ${g.calc ? `<div class="calc"><p>See your eligibility and EMI at each bank</p><a href="${CALC_URL}">Open the calculator</a></div>` : ""}
+  <form class="ask" id="ask" novalidate>
+   <h2>${esc(g.cta || "Ask me about your case")}</h2>
+   <p>Every property and every loan file is different. Send me your question and I'll reply personally on WhatsApp.</p>
+   <input id="nm" autocomplete="name" placeholder="Your name" aria-label="Your name">
+   <input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number" aria-label="WhatsApp number">
+   <input id="ct" autocomplete="address-level2" placeholder="City" aria-label="City">
+   <textarea id="q" placeholder="${esc(g.ask)}" aria-label="Your question"></textarea>
+   <div class="err" id="err" role="alert"></div>
+   <button class="btn" id="send" type="submit">Send to Mohit</button>
+   <p class="note" style="color:#a7a7ae">Your details are saved, then WhatsApp opens. Or message +${esc(WA_NUMBER)} directly.</p>
+  </form>
+  <p class="note">General information for buyers, not legal advice. For a specific property, get the papers checked by a lawyer.</p>
+  <a class="back" href="#">← All guides</a>`;
+  const prog = () => { const n = document.querySelectorAll(".steps input:checked").length; $("prog").textContent = `${n} of ${g.steps.length} checked`; };
+  prog();
+  $("m").querySelectorAll(".steps input").forEach(c => c.addEventListener("change", () => {
+    const arr = [...document.querySelectorAll(".steps input")].map(x => x.checked);
+    c.closest("li").classList.toggle("done", c.checked); store.set("g-" + g.id, arr); prog();
+  }));
+  const me = store.get("me") || {}; if (me.nm) $("nm").value = me.nm; if (me.ct) $("ct").value = me.ct; if (me.ph) $("ph").value = me.ph;
+  ["nm","ph","q"].forEach(i => $(i).addEventListener("input", () => { $("err").textContent = ""; }));
+  $("ask").addEventListener("submit", e => {
+    e.preventDefault();
+    const nm = $("nm").value.trim(), q = $("q").value.trim(), ct = $("ct").value.trim(), ph = cleanPhone($("ph").value);
+    const bad = !nm ? ["nm","Enter your name first."] : !ph ? ["ph","Enter a valid 10-digit WhatsApp number."] : !q ? ["q","Type your question first."] : null;
+    if (bad) { $("err").textContent = bad[1]; $(bad[0]).focus(); return; }
+    store.set("me", {nm, ct, ph});
+    const ticked = [...document.querySelectorAll(".steps input")].filter(x => x.checked).length;
+    const msg = `Hi Mohit, I read your guide: ${g.title}\nName: ${nm}\nWhatsApp: ${ph}\nCity: ${ct || "-"}\nChecks done: ${ticked} of ${g.steps.length}\nMy question: ${q}`;
+    $("send").disabled = true;
+    sendLead({name:nm, phone:ph, city:ct, topic:g.title, details:`Checks done: ${ticked}/${g.steps.length}. Question: ${q}`}, msg, $("err"));
+  });
+  window.scrollTo(0,0);
+}
+
+function route(){ const g = GUIDES.find(x => x.id === location.hash.slice(1)); g ? guide(g) : home(); }
+addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
