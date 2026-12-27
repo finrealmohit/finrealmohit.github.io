@@ -79,6 +79,24 @@ const WA_NUMBER = window.CFG.WA;
 const CALC_URL = "rate.html";
 // One entry per reel topic. id = the part after # in the link you DM.
 const GUIDES = [
+ {id:"property-documents", keys:"documents papers kaagaz sale deed mother deed encumbrance ec title search report rera certificate oc occupancy possession letter completion cc mutation agreement to sell loan sanction letter loan agreement noc power of attorney gpa poa", tag:"Property", title:"14 property documents: what each one proves",
+  intro:"Every property deal runs on these 14 papers. Know what each one proves, and which ones must be originals.",
+  steps:[
+   ["Sale deed","The registered document that transfers ownership to the buyer. It must be in the seller's name before he can sell to you."],
+   ["Mother deed","The earlier deeds that show how the seller got the property. Together they form the chain of title."],
+   ["Encumbrance certificate","Shows whether the property has a loan, mortgage or other charge registered on it."],
+   ["Title search report","A lawyer's report after checking the chain of title and records, usually for the last 30 years."],
+   ["RERA certificate","Shows the project is registered with the state RERA. Check it on the RERA website yourself."],
+   ["Occupancy and completion certificates","The completion certificate (CC) confirms the building was built as per the approved plan. The occupancy certificate (OC) confirms it is fit to live in."],
+   ["Possession letter","The builder's letter handing over the flat, with the possession date."],
+   ["Mutation record","Shows the owner's name updated in the municipal or revenue records after a sale."],
+   ["Agreement to sell","Fixes the price, payment schedule and terms before the registry."],
+   ["Loan sanction letter and loan agreement","The sanction letter states the loan amount, rate and tenure the bank approved. The loan agreement is the binding contract."],
+   ["NOC","No-objection certificates from the society, the bank (if the seller had a loan) or the authority."],
+   ["Power of attorney","Lets one person act for another. Buying through a power of attorney carries high risk; verify it is registered and still valid."]],
+  flags:["Seller has only photocopies","No OC for a flat you are paying full price for","Sale through a power of attorney holder, not the owner","Encumbrance certificate shows an open loan"],
+  cta:"Missing one of these papers? Ask me what to do",
+  ask:"e.g. The builder has given possession but no OC. What should I do?"},
  {id:"land-7-checks", keys:"zameen land plot khata khasra plot number sarkari government land dakhil kharij mutation rasid receipt original papers loan naksha map measurement boundary witness gawah registry", tag:"Property", title:"Buying land? 7 checks before you pay",
   intro:"Most land frauds can be caught with seven simple checks. Do them before the registry, not after.",
   steps:[
